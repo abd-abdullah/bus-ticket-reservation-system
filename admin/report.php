@@ -56,8 +56,8 @@ function viewTable($conn){
 	$to_date = $_SESSION['td'];
 
 	$this->SetFont('Times','',11);
-	$sql = $conn->prepare("SELECT * FROM tbl_booking_info INNER JOIN tbl_passenger_info ON tbl_booking_info.passenger_id = tbl_passenger_info.id INNER JOIN tbl_trip_info ON tbl_booking_info.trip_id=tbl_trip_info.trip_id INNER JOIN tbl_bus_info ON tbl_trip_info.bus_id = tbl_bus_info.bus_id INNER JOIN tbl_counter_info ON tbl_booking_info.counter_id=tbl_counter_info.counter_id WHERE tbl_booking_info.booking_status=1 AND Date(tbl_booking_info.booking_date) BETWEEN '$from_date' AND '$to_date' ORDER BY `booking_id` DESC");
-    $sql->execute();
+	$sql = $conn->prepare("SELECT * FROM tbl_booking_info INNER JOIN tbl_passenger_info ON tbl_booking_info.passenger_id = tbl_passenger_info.id INNER JOIN tbl_trip_info ON tbl_booking_info.trip_id=tbl_trip_info.trip_id INNER JOIN tbl_bus_info ON tbl_trip_info.bus_id = tbl_bus_info.bus_id INNER JOIN tbl_counter_info ON tbl_booking_info.counter_id=tbl_counter_info.counter_id WHERE tbl_booking_info.booking_status=1 AND Date(tbl_booking_info.booking_date) BETWEEN ? AND ? ORDER BY `booking_id` DESC");
+    $sql->execute(array($from_date, $to_date));
     $data = $sql->fetchAll();
 	$j=1;
 	$total = 0;
